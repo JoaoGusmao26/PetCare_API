@@ -1,0 +1,212 @@
+
+@baseUrl = http://127.0.0.1:8000
+@token = {{login.response.body.token}}
+@tutorId = {{criarTutor.response.body.id}}
+@petId = {{criarPet.response.body.id}}
+
+### 1. LOGIN
+# @name login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "funcionario@petcare.com",
+  "senha": "PetCare@123"
+}
+
+### 2. LISTAR TUTORES
+GET {{baseUrl}}/tutores
+
+### 3. CONSULTAR TUTOR
+GET {{baseUrl}}/tutores/1
+
+### 4. CADASTRAR TUTOR
+# @name criarTutor
+POST {{baseUrl}}/tutores
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Teste Requisicoes",
+  "telefone": "61999999999",
+  "email": "teste.requisicoes@email.com"
+}
+
+### 5. ATUALIZAR TUTOR
+PUT {{baseUrl}}/tutores/{{tutorId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Teste Requisicoes Atualizado",
+  "telefone": "61988887777",
+  "email": "teste.requisicoes@email.com"
+}
+
+### 6. LISTAR PETS DE UM TUTOR
+GET {{baseUrl}}/tutores/{{tutorId}}/pets
+
+### 7. LISTAR TODOS OS PETS
+GET {{baseUrl}}/pets
+
+### 8. FILTRAR PETS POR ESPECIE
+GET {{baseUrl}}/pets?especie=cachorro
+
+### 9. CONSULTAR PET
+GET {{baseUrl}}/pets/1
+
+### 10. CADASTRAR PET
+# @name criarPet
+POST {{baseUrl}}/pets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Rex Teste",
+  "especie": "cachorro",
+  "raca": "Labrador",
+  "data_nascimento": "2023-05-10",
+  "peso_kg": 12.5,
+  "tutor_id": {{tutorId}}
+}
+
+### 11. ATUALIZAR PET
+PUT {{baseUrl}}/pets/{{petId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Rex Atualizado",
+  "especie": "cachorro",
+  "raca": "Labrador",
+  "data_nascimento": "2023-05-10",
+  "peso_kg": 14.0,
+  "tutor_id": {{tutorId}}
+}
+
+### 12. EXCLUIR PET
+DELETE {{baseUrl}}/pets/{{petId}}
+Authorization: Bearer {{token}}
+
+### 13. EXCLUIR TUTOR
+DELETE {{baseUrl}}/tutores/{{tutorId}}
+Authorization: Bearer {{token}}
+
+### 14. TESTAR TUTOR INEXISTENTE
+GET {{baseUrl}}/tutores/999999
+
+### 15. TESTAR PET COM TUTOR INEXISTENTE
+POST {{baseUrl}}/pets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Pet Invalido",
+  "especie": "gato",
+  "raca": "Persa",
+  "data_nascimento": "2023-05-10",
+  "peso_kg": 4.0,
+  "tutor_id": 999999
+}
+
+### 16. LOGOUT
+POST {{baseUrl}}/logout
+Authorization: Bearer {{token}}
+
+
+### 17. LOGIN COM CREDENCIAIS INVALIDAS
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "emailinvalido@email.com",
+  "senha": "senhaerrada"
+}
+
+### 18. CONSULTAR TUTOR INEXISTENTE
+GET {{baseUrl}}/tutores/999999
+
+### 19. ATUALIZAR TUTOR INEXISTENTE
+PUT {{baseUrl}}/tutores/999999
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Tutor Inexistente",
+  "telefone": "61999999999",
+  "email": "inexistente@email.com"
+}
+
+### 20. EXCLUIR TUTOR INEXISTENTE
+DELETE {{baseUrl}}/tutores/999999
+Authorization: Bearer {{token}}
+
+### 21. FILTRAR PETS COM ESPECIE INVALIDA
+GET {{baseUrl}}/pets?especie=dinossauro
+
+### 22. CONSULTAR PET INEXISTENTE
+GET {{baseUrl}}/pets/999999
+
+### 23. LOGOUT SEM TOKEN
+POST {{baseUrl}}/logout
+
+### 24. CADASTRAR TUTOR COM EMAIL REPETIDO (409)
+POST {{baseUrl}}/tutores
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Outro Tutor",
+  "telefone": "61999999999",
+  "email": "teste.requisicoes@email.com"
+}
+
+### 25. CADASTRAR TUTOR COM DADOS INVALIDOS (422)
+POST {{baseUrl}}/tutores
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "A",
+  "telefone": "61999999999",
+  "email": "email-invalido"
+}
+
+### 26. EXCLUIR TUTOR QUE POSSUI PETS (409)
+DELETE {{baseUrl}}/tutores/1
+Authorization: Bearer {{token}}
+
+### 27. CONSULTAR PETS DE TUTOR INEXISTENTE (404)
+GET {{baseUrl}}/tutores/999999/pets
+
+### 28. CADASTRAR PET COM DADOS INVALIDOS (422)
+POST {{baseUrl}}/pets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "R",
+  "especie": "dinossauro",
+  "raca": "Desconhecida",
+  "data_nascimento": "2023-05-10",
+  "peso_kg": -5,
+  "tutor_id": 999999
+}
+
+### 29. ATUALIZAR PET INEXISTENTE (404)
+PUT {{baseUrl}}/pets/999999
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Pet Inexistente",
+  "especie": "gato",
+  "raca": "Persa",
+  "data_nascimento": "2023-05-10",
+  "peso_kg": 4.0,
+  "tutor_id": 1
+}
+
+### 30. EXCLUIR PET INEXISTENTE (404)
+DELETE {{baseUrl}}/pets/999999
+Authorization: Bearer {{token}}
